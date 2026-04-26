@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            frontend/web/package-lock.json
+            frontend/mobile/package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Backend tests
+        working-directory: backend
+        run: ./mvnw -q test
+
+      - name: Web build
+        working-directory: frontend/web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Mobile export
+        working-directory: frontend/mobile
+        run: |
+          npm ci
+          npx expo export --platform web
+
+      - name: AI agent syntax check
+        run: python -m compileall backend/ai-agent/app

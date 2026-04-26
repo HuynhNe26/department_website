@@ -11,4 +11,6 @@ target/
 frontend/mobile/.expo/
 frontend/mobile/dist/
 backend/ai-agent/__pycache__/
+backend/ai-agent/**/__pycache__/
+*.pyc
 backend/ai-agent/.venv/
