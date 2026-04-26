@@ -1,0 +1,68 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+    session:
+      cookie:
+        http-only: true
+  compression:
+    enabled: true
+
+spring:
+  application:
+    name: department-rental-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/department_rental}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  security:
+    jwt:
+      issuer: department-website
+      access-secret: ${JWT_ACCESS_SECRET:change-me-access-secret-change-me-access-secret}
+      refresh-secret: ${JWT_REFRESH_SECRET:change-me-refresh-secret-change-me-refresh-secret}
+      access-token-minutes: ${JWT_ACCESS_MINUTES:15}
+      refresh-token-days: ${JWT_REFRESH_DAYS:7}
+      access-cookie-name: dept_access_token
+      refresh-cookie-name: dept_refresh_token
+      secure-cookie: ${JWT_SECURE_COOKIE:false}
+    cors:
+      allowed-origins: ${APP_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:19006,http://localhost:8081}
+    lockout:
+      max-attempts: ${SECURITY_MAX_LOGIN_ATTEMPTS:5}
+      lock-minutes: ${SECURITY_LOCK_MINUTES:15}
+  cloudinary:
+    url: ${CLOUDINARY_URL:cloudinary://<your_api_key>:<your_api_secret>@dimvv9vmf}
+  ai:
+    base-url: ${AI_AGENT_BASE_URL:http://localhost:8100}
