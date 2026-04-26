@@ -1,0 +1,14 @@
+.env
+.env.local
+.idea/
+.vscode/
+node_modules/
+dist/
+build/
+coverage/
+target/
+*.log
+frontend/mobile/.expo/
+frontend/mobile/dist/
+backend/ai-agent/__pycache__/
+backend/ai-agent/.venv/
